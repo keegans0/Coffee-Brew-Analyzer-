@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour — coffee brewing physics calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Extraction modeling</p>
+  <h1>Pour</h1>
+  <p class="tagline">A physics model of how heat, grind, and time turn water into coffee.</p>
+</header>
+
+<main>
+  <section class="panel controls">
+    <div class="control">
+      <div class="control-label">
+        <label for="temp">Water temperature</label>
+        <span class="control-value" id="temp-out">93°C</span>
+      </div>
+      <input type="range" id="temp" min="80" max="100" step="1" value="93">
+      <div class="control-scale"><span>80°C</span><span>100°C</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="grind">Grind size</label>
+        <span class="control-value" id="grind-out">5 · medium</span>
+      </div>
+      <input type="range" id="grind" min="1" max="10" step="1" value="5">
+      <div class="control-scale"><span>fine</span><span>coarse</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="time">Brew time</label>
+        <span class="control-value" id="time-out">4:00</span>
+      </div>
+      <input type="range" id="time" min="60" max="360" step="10" value="240">
+      <div class="control-scale"><span>1:00</span><span>6:00</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="dose">Coffee dose</label>
+        <span class="control-value" id="dose-out">20 g</span>
+      </div>
+      <input type="range" id="dose" min="10" max="30" step="1" value="20">
+      <div class="control-scale"><span>10 g</span><span>30 g</span></div>
+    </div>
+
+    <div class="control">
+      <div class="control-label">
+        <label for="water">Water volume</label>
+        <span class="control-value" id="water-out">320 ml</span>
+      </div>
+      <input type="range" id="water" min="150" max="500" step="10" value="320">
+      <div class="control-scale"><span>150 ml</span><span>500 ml</span></div>
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="stat-card">
+      <p class="stat-label">Extraction yield</p>
+      <p class="stat-value" id="ey-val">--%</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Strength (TDS)</p>
+      <p class="stat-value" id="tds-val">--%</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Temp at end of brew</p>
+      <p class="stat-value" id="finaltemp-val">--°C</p>
+    </div>
+    <div class="stat-card verdict-card">
+      <p class="stat-label">Verdict</p>
+      <p class="stat-value verdict" id="verdict-val">--</p>
+    </div>
+  </section>
+
+  <section class="panel chart-panel">
+    <h2>Extraction over time</h2>
+    <div class="chart-wrap">
+      <canvas id="curveChart" role="img" aria-label="Line chart of extraction yield percent versus brew time"></canvas>
+    </div>
+  </section>
+
+  <section class="panel chart-panel">
+    <h2>Brewing control chart</h2>
+    <p class="chart-caption">Strength versus extraction — the SCA industry standard for grading a brew.</p>
+    <svg id="controlChart" viewBox="0 0 500 380" role="img" aria-label="Brewing control chart showing strength versus extraction with an ideal zone highlighted"></svg>
+  </section>
+</main>
+
+<footer>
+  <p>Built with a simplified Newton cooling + extraction kinetics model. Not a substitute for a refractometer.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
